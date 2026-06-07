@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Über uns – NordVend</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+    <style>
+        /* ---- ABOUT HERO ---- */
+        .about-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+            background:
+                    radial-gradient(ellipse at 60% 50%, rgba(144,238,144,0.07) 0%, transparent 60%),
+                    var(--black);
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(
+                    90deg, transparent, transparent 60px,
+                    rgba(0,0,0,0.03) 60px, rgba(0,0,0,0.03) 61px
+            );
+        }
+
+        .about-hero .container { position: relative; z-index: 1; }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            transition: color var(--transition);
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+        }
+
+        .back-btn:hover { color: lightgreen; }
+
+        .detail-tag {
+            display: inline-block;
+            background: rgba(144,238,144,0.12);
+            border: 1px solid rgba(144,238,144,0.4);
+            color: lightgreen;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .about-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 8vw, 96px);
+            line-height: 0.95;
+            letter-spacing: 1px;
+            color: var(--white);
+            margin-bottom: 20px;
+            animation: fadeUp 0.7s 0.1s ease both;
+        }
+
+        .about-hero h1 span { color: lightgreen; }
+
+        .about-hero p {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 560px;
+            animation: fadeUp 0.7s 0.2s ease both;
+        }
+
+        /* ---- MISSION ---- */
+        .mission {
+            padding: 100px 0;
+            background: var(--black);
+        }
+
+        .mission-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 56px);
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .mission-text h2 span { color: lightgreen; }
+
+        .mission-text p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .mission-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mission-card {
+            background: var(--gray);
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: border-color var(--transition);
+        }
+
+        .mission-card:hover { border-color: lightgreen; }
+
+        .mission-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mission-card h4 span { color: lightgreen; font-size: 20px; }
+
+        .mission-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ---- VALUES ---- */
+        .values {
+            padding: 100px 0;
+            background: var(--gray);
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .values h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 56px);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .values h2 span { color: lightgreen; }
+
+        .values-sub {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 56px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .value-card {
+            background: var(--black);
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+            transition: border-color var(--transition), transform var(--transition);
+        }
+
+        .value-card:hover {
+            border-color: lightgreen;
+            transform: translateY(-4px);
+        }
+
+        .value-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .value-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ---- STATS ---- */
+        .about-stats {
+            padding: 80px 0;
+            background: var(--black);
+        }
+
+        .about-stats h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 56px);
+            letter-spacing: 1px;
+            margin-bottom: 48px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .about-stats h2 span { color: lightgreen; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            text-align: center;
+        }
+
+        .stat-item { padding: 12px; }
+
+        .stat-num {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 52px;
+            color: lightgreen;
+            line-height: 1;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* ---- CTA ---- */
+        .cta-section {
+            background: var(--gray);
+            border-top: 1px solid #ddd;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 56px);
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            color: var(--white);
+        }
+
+        .cta-section h2 span { color: lightgreen; }
+
+        .cta-section p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 36px;
+        }
+        .value-icon {
+            margin-bottom: 16px;
+        }
+
+        .value-icon img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 900px) {
+            .mission-inner { grid-template-columns: 1fr; gap: 40px; }
+            .values-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 500px) {
+            .values-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- НАВИГАЦИЈА -->
+<header class="header">
+    <div class="container nav-inner">
+        <div class="logo"><img src="images/logo.png"></div>
+        <nav class="nav-links">
+            <a href="index.html#machines">Automaten</a>
+            <a href="benefits.html">Vorteile</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+<!--        <a href="contact.html" class="btn-primary">Angebot anfragen</a>-->
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="about-hero">
+    <div class="container">
+        <a href="index.html" class="back-btn" onclick="window.location.href='index.html'; return false;">← Zurück zur Startseite</a>
+        <p class="detail-tag"> Über uns</p>
+        <h1>Wir sind <span>NordVend</span></h1>
+        <p>Ihr zuverlässiger Partner für moderne Verkaufsautomaten – frisch gestartet im Jahr 2026, mit klarem Fokus auf Qualität und partnerschaftliche Zusammenarbeit.</p>
+    </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+    <div class="container mission-inner">
+        <div class="mission-text">
+            <h2>Unsere <span>Mission</span></h2>
+            <p>NordVend wurde 2026 gegründet mit einer klaren Vision: Unternehmen dabei zu helfen, ihre ungenutzten Flächen in profitable Einnahmequellen zu verwandeln – ganz ohne Aufwand auf ihrer Seite.</p>
+            <p>Wir stellen moderne, voll ausgestattete Verkaufsautomaten auf den Standorten unserer Partner auf und kümmern uns um alles – von der Installation über die Wartung bis hin zur Nachfüllung. Unsere Partner profitieren passiv, wir liefern die Lösung.</p>
+            <p>Als junges Unternehmen setzen wir von Anfang an auf höchste Qualität, Verlässlichkeit und langfristige Partnerschaften.</p>
+        </div>
+
+        <div class="mission-cards">
+            <div class="mission-card">
+                <h4>Partnerschaft auf Augenhöhe</h4>
+                <p>Wir arbeiten gemeinsam mit Unternehmen, Einkaufszentren, Hotels und öffentlichen Einrichtungen – transparent, fair und langfristig.</p>
+            </div>
+            <div class="mission-card">
+                <h4>Gegründet 2026</h4>
+                <p>Frisch am Markt, aber mit klarer Strategie: Wir starten mit den besten Automaten und dem besten Service – von Anfang an.</p>
+            </div>
+            <div class="mission-card">
+                <h4>Qualität & Kundenzufriedenheit</h4>
+                <p>Jeder Automat, jede Kooperation und jeder Service-Einsatz steht unter dem Zeichen höchster Qualität und maximaler Zufriedenheit.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+    <div class="container">
+        <h2>Unsere <span>Werte</span></h2>
+        <p class="values-sub">Das sind die Prinzipien, die uns täglich antreiben</p>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon"><img src="images/innovation.png"></div>
+                <h4>Innovation</h4>
+                <p>Wir setzen auf moderne Technologie und kreative Konzepte, die unsere Automaten von der Masse abheben.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><img src="images/locker.jfif"></div>
+                <h4>Verlässlichkeit</h4>
+                <p>Unsere Partner können sich auf uns verlassen – pünktlich, professionell und immer erreichbar.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><img src="images/plant.avif"></div>
+                <h4>Wachstum</h4>
+                <p>Wir wachsen gemeinsam mit unseren Partnern und streben kontinuierlich nach Verbesserung und Ausbau.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="about-stats">
+    <div class="container">
+        <h2>NordVend <span>in Zahlen</span></h2>
+        <div class="stats-grid">
+            <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">Installierte Automaten</span></div>
+            <div class="stat-item"><span class="stat-num">5+</span><span class="stat-label">Partnerunternehmen</span></div>
+            <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">Kundenzufriedenheit</span></div>
+            <div class="stat-item"><span class="stat-num">24/7</span><span class="stat-label">Technischer Support</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Bereit für eine <span>Partnerschaft?</span></h2>
+        <p>Kontaktiere uns und erfahre, wie du von unseren Automaten profitieren kannst.</p>
+        <!--        <a href="contact.html" class="btn-primary">Jetzt Kontakt aufnehmen →</a>-->
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="logo">NORD<span>VEND</span></div>
+        <p>© 2026 NordVend. Alle Rechte vorbehalten.</p>
+        <div class="footer-links">
+<!--            <a href="#">Datenschutz</a>-->
+<!--            <a href="#">Impressum</a>-->
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

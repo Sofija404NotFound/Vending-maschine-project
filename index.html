@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NordVend – Вендинг Машини</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- НАВИГАЦИЈА -->
+<header class="header">
+    <div class="container nav-inner">
+<!--        <div class="logo">VEND<span>PRO</span></div>-->
+        <div class="logo"><img src="images/logo.png"></div>
+        <nav class="nav-links">
+            <a href="about.html">Über uns</a>
+<!--            <a href="#machines">Машини</a>-->
+            <a href="benefits.html">Vorteile</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+<!--        <a href="#contact" class="btn-primary">Побарај понуда</a>-->
+    </div>
+</header>
+
+<!-- HERO СЕКЦИЈА -->
+<!--<section class="hero">-->
+<!--    <div class="container hero-content">-->
+<!--&lt;!&ndash;        <p class="hero-tag">🔥 Бесплатна инсталација</p>&ndash;&gt;-->
+<!--        <h1>Вендинг машини <br/><span>за твојот бизнис</span></h1>-->
+<!--        <p class="hero-sub">Современи автомати за храна и пијалоци — 24/7, без персонал, без грижи.</p>-->
+<!--&lt;!&ndash;        <div class="hero-cta">&ndash;&gt;-->
+<!--&lt;!&ndash;            <a href="#machines" class="btn-primary">Разгледај машини</a>&ndash;&gt;-->
+<!--&lt;!&ndash;            <a href="#contact" class="btn-ghost">Контактирај нè</a>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--    </div>-->
+<!--    <div class="hero-badge">24/7</div>-->
+<!--</section>-->
+
+<!-- HERO СЕКЦИЈА -->
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Ihr Raum.<br/><span>Unsere Maschinen.</span><br/>Gemeinsamer Erfolg.</h1>
+        <p class="hero-sub">Wir bieten vollständig betreute Vending-Lösungen für Unternehmen – ohne Investitionskosten, ohne Risiko und mit passivem Einkommen.</p>
+    </div>
+    <div class="hero-badge">NordVend</div>
+</section>
+
+<!-- БРОЕВИ / СТАТИСТИКИ -->
+<section class="stats">
+    <div class="container stats-grid">
+        <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">Installierte Automaten</span></div>
+        <div class="stat-item"><span class="stat-num">5+</span><span class="stat-label">Partnerunternehmen</span></div>
+        <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">Kundenzufriedenheit</span></div>
+        <div class="stat-item"><span class="stat-num">24/7</span><span class="stat-label">Technischer Support</span></div>
+    </div>
+</section>
+
+<!-- МАШИНИ СЕКЦИЈА -->
+<section class="machines" id="machines">
+    <div class="container">
+        <h2 class="section-title">Unsere <span>Automaten </span></h2>
+        <p class="section-sub">Wähle das Modell, das zu deinem Standort passt</p>
+        <div class="machines-grid">
+
+            <div class="machine-card">
+                <div class="machine-img placeholder-img"><img src="images/maschine1.avif"></div>
+                <h3>Verkaufsautomaten für personalisierte Handyhüllen</h3>
+                <p>Der Automat ermöglicht es Kunden, innerhalb weniger Minuten individuelle Handyhüllen mit eigenem Design oder
+                    Motiv zu erstellen – ganz einfach, kreativ und einzigartig, perfekt als Geschenk oder Souvenir.</p>
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    Weitere Informationen <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ul>
+                        <li>✔ Sofortiger Druck in hoher Qualität</li>
+                        <li>✔ Individuelle Designs, Fotos und Logos</li>
+                        <li>✔ Einfache Bedienung über Touchscreen</li>
+                        <li>✔ Geeignet für viele Smartphone-Modelle</li>
+                        <li>✔ Attraktive Einnahmequelle mit geringem Aufwand</li>
+                    </ul>
+                </div>
+                <a href="handyhuellen.html" class="btn-card">Mehr erfahren</a>
+            </div>
+
+            <div class="machine-card featured">
+                <div class="badge-featured">Beliebteste</div>
+                <div class="machine-img placeholder-img"><img src="images/maschine2.avif"></div>
+                <h3>FotoBox Pro</h3>
+                <p>Halte besondere Momente im Retro-Stil fest!
+                    Unser Fotobooth druckt kleine Retro-Fotos sofort vor Ort – die perfekte Erinnerung für Hochzeiten, Geburtstage,
+                    Partys und Events. Lächeln, klicken und in wenigen Sekunden dein persönliches Erinnerungsfoto in den Händen halten. </p>
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    Weitere Informationen <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ul>
+                        <li>1. Lieblingsfoto oder Design auswählen</li>
+                        <li>2. Handy-Modell auswählen</li>
+                        <li>3. Design auf dem Bildschirm anpassen</li>
+                        <li>4. Druck starten</li>
+                        <li>5. Personalisierte Hülle in Minuten mitnehmen</li>
+                    </ul>
+                </div>
+                <a href="fotobox.html" class="btn-card">Mehr erfahren</a>
+            </div>
+
+            <div class="machine-card">
+                <div class="machine-img placeholder-img"><img src="images/maschine3.jpeg"></div>
+                <h3>Mystery-Box-Verkaufsmaschine</h3>
+                <p>Jede Box ist eine Überraschung!</p>
+                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                    Weitere Informationen <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <ul>
+                        <li>1. Gewünschte Mystery Box auswählen</li>
+                        <li>2. Kontaktlos oder mit Karte bezahlen</li>
+                        <li>3. Box aus dem Automaten entnehmen</li>
+                        <li>4. Öffnen und den Überraschungsinhalt entdecken!</li>
+                    </ul>
+                </div>
+                <a href="mysterybox.html" class="btn-card">Mehr erfahren</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ПРЕДНОСТИ -->
+<section class="benefits" id="benefits">
+    <div class="container">
+        <h2 class="section-title">Warum <span> NordVend?</span></h2>
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon"><img src="images/rocket.jfif"></div>
+                <h4>Schnelle Installation</h4>
+                <p>Die Maschine ist innerhalb von weniger als 24 Stunden eingerichtet und betriebsbereit.</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><img src="images/tool.png"></div>
+                <h4>Wartung inklusive.</h4>
+                <p>Unser Team übernimmt Service und Nachfüllung – Sie müssen sich um nichts kümmern.</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><img src="images/graph.webp"></div>
+                <h4>Online-Berichte</h4>
+                <p>Behalten Sie Verkäufe und Lagerbestände jederzeit in Echtzeit über unsere App im Blick.</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><img src="images/card.png"></div>
+                <h4>Moderne Zahlungsmethoden</h4>
+                <p>Zahlungen per Karte, Bargeld und mobilen Geldbörsen.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- КОНТАКТ -->
+<section class="contact" id="contact">
+    <div class="container contact-inner">
+        <div class="contact-text">
+            <h2>Bereit, <span> mit uns zusammenzuarbeiten?</span></h2>
+            <p>Kontaktieren Sie uns für eine kostenlose Beratung und ein individuell auf Ihre Bedürfnisse abgestimmtes Angebot.</p>
+            <div class="contact-details">
+                <p>📞 +4917624982773</p>
+                <p>📧 nordvend26@gmail.com</p>
+                <p>📍23556 Lübeck, Deutschland</p>
+            </div>
+        </div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <input type="text" placeholder="Ihr Name" required />
+            <input type="email" placeholder="E-Mail-Adresse" required />
+            <input type="tel" placeholder="Telefon" />
+            <textarea placeholder="Nachricht oder Frage..." rows="4"></textarea>
+            <button type="submit" class="btn-primary">Anfrage senden →</button>
+            <p class="form-note" id="form-msg"></p>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="logo">NORD<span>VEND</span></div>
+        <p>© 2026 NordVend. Alle Rechte vorbehalten.</p>
+        <div class="footer-links">
+<!--            <a href="#">Политика на приватност</a>-->
+<!--            <a href="#">Услови</a>-->
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

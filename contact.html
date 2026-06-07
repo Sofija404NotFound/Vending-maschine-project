@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontakt – NordVend</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+    <style>
+        .detail-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+            background:
+                    radial-gradient(ellipse at 60% 50%, rgba(144,238,144,0.07) 0%, transparent 60%),
+                    var(--black);
+        }
+
+        .detail-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(
+                    90deg, transparent, transparent 60px,
+                    rgba(0,0,0,0.03) 60px, rgba(0,0,0,0.03) 61px
+            );
+        }
+
+        .detail-hero .container { position: relative; z-index: 1; }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            transition: color var(--transition);
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+        }
+
+        .back-btn:hover { color: lightgreen; }
+
+        .detail-tag {
+            display: inline-block;
+            background: rgba(144,238,144,0.12);
+            border: 1px solid rgba(144,238,144,0.4);
+            color: lightgreen;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .detail-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 8vw, 96px);
+            line-height: 0.95;
+            letter-spacing: 1px;
+            color: var(--white);
+            margin-bottom: 20px;
+            animation: fadeUp 0.7s 0.1s ease both;
+        }
+
+        .detail-hero h1 span { color: lightgreen; }
+
+        .detail-hero p {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 560px;
+            animation: fadeUp 0.7s 0.2s ease both;
+        }
+
+        /* ---- CONTACT SECTION ---- */
+        .contact-section {
+            padding: 100px 0;
+            background: var(--black);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        /* Left side */
+        .contact-info h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 48px);
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            color: var(--white);
+        }
+
+        .contact-info h2 span { color: lightgreen; }
+
+        .contact-info > p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: var(--gray);
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            transition: border-color var(--transition);
+        }
+
+        .contact-card:hover { border-color: lightgreen; }
+
+        .contact-card-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .contact-card-text h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: lightgreen;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .contact-card-text p {
+            font-size: 15px;
+            color: var(--white);
+        }
+
+        /* Right side - Form */
+        .contact-form-box {
+            background: var(--gray);
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            padding: 48px 40px;
+        }
+
+        .contact-form-box h3 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            letter-spacing: 1px;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .contact-form-box h3 span { color: lightgreen; }
+
+        .contact-form-box > p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            background: var(--black);
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 14px 18px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 15px;
+            outline: none;
+            transition: border-color var(--transition);
+            width: 100%;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            border-color: lightgreen;
+        }
+
+        .contact-form select option {
+            background: var(--black);
+        }
+
+        .contact-form textarea { resize: vertical; }
+
+        .contact-form .btn-primary {
+            align-self: flex-start;
+            font-size: 15px;
+            padding: 14px 32px;
+        }
+
+        .form-note {
+            font-size: 13px;
+            color: lightgreen;
+            min-height: 20px;
+        }
+
+        /* ---- FAQ ---- */
+        .faq-section {
+            padding: 100px 0;
+            background: var(--gray);
+            border-top: 1px solid #ddd;
+        }
+
+        .faq-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 56px);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .faq-section h2 span { color: lightgreen; }
+
+        .faq-sub {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 48px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 760px;
+        }
+
+        .faq-item {
+            background: var(--black);
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: border-color var(--transition);
+        }
+
+        .faq-item:hover { border-color: lightgreen; }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 20px 24px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .faq-question .faq-arrow {
+            color: lightgreen;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-question.open .faq-arrow { transform: rotate(180deg); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+            padding: 0 24px;
+        }
+
+        .faq-answer.open {
+            max-height: 200px;
+            opacity: 1;
+            padding: 0 24px 20px;
+        }
+
+        .faq-answer p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-form-box { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- НАВИГАЦИЈА -->
+<header class="header">
+    <div class="container nav-inner">
+        <div class="logo"><img src="images/logo.png"></div>
+        <nav class="nav-links">
+            <a href="about.html">Über uns</a>
+            <a href="index.html#machines">Automaten</a>
+            <a href="benefits.html">Vorteile</a>
+        </nav>
+<!--        <a href="contact.html" class="btn-primary">Angebot anfragen</a>-->
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="detail-hero">
+    <div class="container">
+        <a href="index.html" class="back-btn" onclick="window.location.href='index.html'; return false;">← Zurück zur Startseite</a>
+        <p class="detail-tag"> Kontakt</p>
+        <h1>Schreib <span>uns!</span></h1>
+        <p>Wir freuen uns auf deine Nachricht. Lass uns gemeinsam herausfinden, wie NordVend deinen Standort bereichern kann.</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section">
+    <div class="container contact-grid">
+
+        <!-- Info -->
+        <div class="contact-info">
+            <h2>Kontaktieren <span> Sie uns</span></h2>
+            <p>Hast du Fragen zu unseren Automaten oder möchtest du eine Partnerschaft starten? Wir sind für dich da – per Telefon, E-Mail oder direkt über das Formular.</p>
+            <div class="contact-cards">
+                <div class="contact-card">
+<!--                    <div class="contact-card-icon">📞</div>-->
+                    <div class="contact-card-text">
+                        <h4>Telefon</h4>
+                        <p>+4917624982773</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+<!--                    <div class="contact-card-icon">📧</div>-->
+                    <div class="contact-card-text">
+                        <h4>E-Mail</h4>
+                        <p>nordvend26@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+<!--                    <div class="contact-card-icon">📍</div>-->
+                    <div class="contact-card-text">
+                        <h4>Standort</h4>
+                        <p>23556 Lübeck, Deutschland</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+<!--                    <div class="contact-card-icon">🕐</div>-->
+                    <div class="contact-card-text">
+                        <h4>Erreichbarkeit</h4>
+                        <p>24/7 – Technischer Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-box">
+            <h3>Angebot <span>anfragen</span></h3>
+            <p>Fülle das Formular aus und wir melden uns innerhalb von 24 Stunden bei dir.</p>
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-row">
+                    <input type="text" name="vorname" placeholder="Vorname" required />
+                    <input type="text" name="nachname" placeholder="Nachname" required />
+                </div>
+                <input type="email" name="from_email" placeholder="E-Mail-Adresse" required />
+                <input type="tel" name="from_phone" placeholder="Telefonnummer" />
+                <input type="text" name="firma" placeholder="Unternehmensname" />
+                <select name="automat">
+                    <option value="" disabled selected>Welcher Automat interessiert Sie?</option>
+                    <option>Handyhüllen Automat</option>
+                    <option>FotoBox Pro</option>
+                    <option>Mystery-Box Automat</option>
+                    <option>Mehrere Automaten</option>
+                </select>
+                <textarea name="message" placeholder="Ihre Nachricht oder Fragen..." rows="4"></textarea>
+                <button type="submit" class="btn-primary">Anfrage senden →</button>
+                <p class="form-note" id="form-msg"></p>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="container">
+        <h2>Häufige <span>Fragen</span></h2>
+        <p class="faq-sub">Antworten auf die wichtigsten Fragen zur Zusammenarbeit</p>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Kostet die Installation etwas? <span class="faq-arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Nein – die Installation ist für unsere Partner vollständig kostenlos. Wir übernehmen alle Kosten für Aufstellung, Einrichtung und Inbetriebnahme.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Wer kümmert sich um Wartung und Nachfüllung? <span class="faq-arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Unser Team übernimmt vollständig die Wartung, Reparatur und Nachfüllung der Automaten. Sie müssen sich um nichts kümmern.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Wie lange dauert die Installation? <span class="faq-arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Die Installation dauert in der Regel weniger als 24 Stunden und verursacht keine Unterbrechung Ihres Betriebs.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Welche Zahlungsmethoden unterstützen die Automaten? <span class="faq-arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Unsere Automaten unterstützen Kartenzahlung, Bargeld, QR-Code und mobile Geldbörsen wie Apple Pay und Google Pay.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Für welche Standorte sind die Automaten geeignet? <span class="faq-arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Unsere Automaten eignen sich für Einkaufszentren, Hotels, Bürogebäude, Freizeitzentren, Schulen, Bahnhöfe und viele weitere öffentliche und private Standorte.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="logo">NORD<span>VEND</span></div>
+        <p>© 2026 NordVend. Alle Rechte vorbehalten.</p>
+        <div class="footer-links">
+<!--            <a href="#">Datenschutz</a>-->
+<!--            <a href="#">Impressum</a>-->
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+    function toggleFaq(btn) {
+        const answer = btn.nextElementSibling;
+        const isOpen = answer.classList.contains('open');
+
+        document.querySelectorAll('.faq-answer.open').forEach(el => {
+            el.classList.remove('open');
+            el.previousElementSibling.classList.remove('open');
+        });
+
+        if (!isOpen) {
+            answer.classList.add('open');
+            btn.classList.add('open');
+        }
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+    emailjs.init("QWNiu3jFij9rq9U_g");
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        const msg = document.getElementById('form-msg');
+        const form = e.target;
+
+        const templateParams = {
+            from_name: form.vorname.value + ' ' + form.nachname.value,
+            from_email: form.from_email.value,
+            from_phone: form.from_phone.value,
+            message: 'Firma: ' + form.firma.value +
+                '\nAutomat: ' + form.automat.value +
+                '\nNachricht: ' + form.message.value,
+        };
+
+        emailjs.send("service_woz6svh", "template_eac4r5o", templateParams)
+            .then(() => {
+                msg.textContent = '✅ Ihre Anfrage wurde gesendet! Wir werden Sie in Kürze kontaktieren.';
+                form.reset();
+                setTimeout(() => { msg.textContent = ''; }, 5000);
+            })
+            .catch((err) => {
+                msg.textContent = '❌ Fehler beim Senden. Bitte versuche es erneut.';
+                console.error(err);
+            });
+    }
+</script>
+</body>
+</html>

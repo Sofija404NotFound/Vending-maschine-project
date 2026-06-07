@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vorteile – NordVend</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+    <style>
+        .detail-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+            background:
+                    radial-gradient(ellipse at 60% 50%, rgba(144,238,144,0.07) 0%, transparent 60%),
+                    var(--black);
+        }
+
+        .detail-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(
+                    90deg, transparent, transparent 60px,
+                    rgba(0,0,0,0.03) 60px, rgba(0,0,0,0.03) 61px
+            );
+        }
+
+        .detail-hero .container { position: relative; z-index: 1; }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            transition: color var(--transition);
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+        }
+
+        .back-btn:hover { color: lightgreen; }
+
+        .detail-tag {
+            display: inline-block;
+            background: rgba(144,238,144,0.12);
+            border: 1px solid rgba(144,238,144,0.4);
+            color: lightgreen;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .detail-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 8vw, 96px);
+            line-height: 0.95;
+            letter-spacing: 1px;
+            color: var(--white);
+            margin-bottom: 20px;
+            animation: fadeUp 0.7s 0.1s ease both;
+        }
+
+        .detail-hero h1 span { color: lightgreen; }
+
+        .detail-hero p {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 560px;
+            animation: fadeUp 0.7s 0.2s ease both;
+        }
+
+        /* ---- MAIN BENEFITS ---- */
+        .benefits-main {
+            padding: 100px 0;
+            background: var(--black);
+        }
+
+        .benefits-main h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 56px);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .benefits-main h2 span { color: lightgreen; }
+
+        .benefits-sub {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 56px;
+        }
+
+        .benefits-big-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .benefit-big-card {
+            background: var(--gray);
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            padding: 36px 32px;
+            transition: border-color var(--transition), transform var(--transition);
+        }
+
+        .benefit-big-card:hover {
+            border-color: lightgreen;
+            transform: translateY(-4px);
+        }
+
+        .benefit-big-icon {
+            font-size: 44px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-big-card h3 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            letter-spacing: 1px;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .benefit-big-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* ---- HOW IT WORKS ---- */
+        .how-it-works {
+            padding: 100px 0;
+            background: var(--gray);
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .how-it-works h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 56px);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .how-it-works h2 span { color: lightgreen; }
+
+        .how-sub {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 56px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 32px 20px;
+            background: var(--black);
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            transition: border-color var(--transition);
+        }
+
+        .step-card:hover { border-color: lightgreen; }
+
+        .step-circle {
+            width: 52px;
+            height: 52px;
+            background: lightgreen;
+            color: #0a0a0a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            margin: 0 auto 20px;
+            font-family: var(--font-display);
+        }
+
+        .step-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ---- CTA ---- */
+        .cta-section {
+            background: var(--black);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 56px);
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            color: var(--white);
+        }
+
+        .cta-section h2 span { color: lightgreen; }
+
+        .cta-section p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 36px;
+        }
+
+        @media (max-width: 900px) {
+            .benefits-big-grid { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 500px) {
+            .steps-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- НАВИГАЦИЈА -->
+<header class="header">
+    <div class="container nav-inner">
+        <div class="logo"><img src="images/logo.png"></div>
+        <nav class="nav-links">
+            <a href="about.html">Über uns</a>
+            <a href="index.html#machines">Automaten</a>
+            <a href="contact.html">Kontakt</a>
+        </nav>
+<!--        <a href="contact.html" class="btn-primary">Angebot anfragen</a>-->
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="detail-hero">
+    <div class="container">
+        <a href="index.html" class="back-btn" onclick="window.location.href='index.html'; return false;">← Zurück zur Startseite</a>
+        <p class="detail-tag">Ihre Vorteile</p>
+        <h1>Warum <span>NordVend?</span></h1>
+        <p>Entdecke alle Vorteile einer Partnerschaft mit NordVend – von der kostenlosen Installation bis zum 24/7 Support.</p>
+    </div>
+</section>
+
+<!-- MAIN BENEFITS -->
+<section class="benefits-main">
+    <div class="container">
+        <h2>Ihre <span>Vorteile</span></h2>
+        <p class="benefits-sub">Alles, was Sie von einer Zusammenarbeit mit uns erwarten können</p>
+        <div class="benefits-big-grid">
+            <div class="benefit-big-card">
+                <div class="benefit-big-icon"><img src="images/rocket.jfif" style="width:50px;height:50px;object-fit:contain;"></div>
+                <h3>Schnelle Installation</h3>
+                <p>Die Maschine ist innerhalb von weniger als 24 Stunden eingerichtet und betriebsbereit. Kein Aufwand für Sie – wir erledigen alles von A bis Z.</p>
+            </div>
+            <div class="benefit-big-card">
+                <div class="benefit-big-icon"><img src="images/tool.png" style="width:50px;height:50px;object-fit:contain;"></div>
+                <h3>Wartung inklusive</h3>
+                <p>Unser Team übernimmt Service, Reparatur und Nachfüllung vollständig – Sie müssen sich um absolut nichts kümmern.</p>
+            </div>
+            <div class="benefit-big-card">
+                <div class="benefit-big-icon"><img src="images/graph.webp" style="width:50px;height:50px;object-fit:contain;"></div>
+                <h3>Online-Berichte</h3>
+                <p>Behalten Sie Verkäufe und Lagerbestände jederzeit in Echtzeit über unsere App im Blick. Transparenz zu jeder Zeit.</p>
+            </div>
+            <div class="benefit-big-card">
+                <div class="benefit-big-icon"><img src="images/card.png" style="width:50px;height:50px;object-fit:contain;"></div>
+                <h3>Moderne Zahlungsmethoden</h3>
+                <p>Zahlungen per Karte, Bargeld, QR-Code und mobilen Geldbörsen – maximaler Komfort für Ihre Kunden.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+    <div class="container">
+        <h2>So läuft die <span>Zusammenarbeit</span></h2>
+        <p class="how-sub">In nur 4 einfachen Schritten zur erfolgreichen Partnerschaft</p>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-circle">1</div>
+                <h4>Kontakt aufnehmen</h4>
+                <p>Sie kontaktieren uns und schildern Ihren Standort und Ihre Vorstellungen.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-circle">2</div>
+                <h4>Kostenlose Beratung</h4>
+                <p>Wir beraten Sie kostenlos und erstellen ein individuell auf Sie zugeschnittenes Angebot.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-circle">3</div>
+                <h4>Installation</h4>
+                <p>Unser Team installiert die Maschine innerhalb von 24 Stunden – ohne Unterbrechung Ihres Betriebs.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-circle">4</div>
+                <h4>Passiver Gewinn</h4>
+                <p>Sie profitieren passiv – wir kümmern uns um alles Weitere.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Überzeugt? <span>Starten wir!</span></h2>
+        <p>Kontaktiere uns jetzt und erhalte dein kostenloses Angebot.</p>
+<!--        <a href="contact.html" class="btn-primary">Jetzt Angebot anfragen →</a>-->
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="logo">NORD<span>VEND</span></div>
+        <p>© 2026 NordVend. Alle Rechte vorbehalten.</p>
+        <div class="footer-links">
+<!--            <a href="#">Datenschutz</a>-->
+<!--            <a href="#">Impressum</a>-->
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
